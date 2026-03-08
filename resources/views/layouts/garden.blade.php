@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>@yield('title', 'コトノハ・ガーデン')</title>
+    <!-- Tailwindを使わず、完全自作のstyle.cssを適用 -->
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<div class="garden-viewport">
+    <div class="garden-container">
+        
+        @auth
+            @include('includes.header')
+        @endauth
+
+        @yield('content')
+        {{ $slot ?? '' }}
+
+        @auth
+            @include('includes.footer')
+        @endauth
+
+    </div>
+</div>
+
+<script src="{{ asset('js/main.js') }}"></script>
+@stack('scripts')
+</body>
+</html>

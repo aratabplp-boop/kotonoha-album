@@ -1,0 +1,34 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+})->name('home');
+
+Route::get('/garden', function () {
+    $speakers = Illuminate\Support\Facades\Auth::user()->speakers()->latest()->get();
+    return view('garden', compact('speakers'));
+})->middleware(['auth', 'verified'])->name('garden');
+
+
+Route::get('/dashboard', function () {
+    return redirect()->route('garden');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class , 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class , 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class , 'destroy'])->name('profile.destroy');
+
+    Route::resource('speakers', \App\Http\Controllers\SpeakerController::class);
+
+    // インタビュー関連のルーティング
+    Route::get('/interview', [\App\Http\Controllers\InterviewController::class, 'create'])->name('interview.create');
+    Route::post('/interview/room', [\App\Http\Controllers\InterviewController::class, 'show'])->name('interview.show');
+    Route::post('/interview/store', [\App\Http\Controllers\InterviewController::class, 'store'])->name('interview.store');
+    Route::post('/interview/update-status/{id}', [\App\Http\Controllers\InterviewController::class, 'updateStatus'])->name('interview.update_status');
+});
+
+require __DIR__ . '/auth.php';
