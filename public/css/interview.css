@@ -124,3 +124,62 @@ input[type="text"], input[type="date"], textarea {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
+
+/* 文字起こしエリアのスクロールバー非表示 */
+#result_transcription {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+#result_transcription::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+/* だいじょうぶアニメーション */
+.lyric-text {
+    animation: bounceIn 0.8s cubic-bezier(0.36, 0, 0.66, -0.56) both;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.05);
+    color: #8d4d33; /* 落ち着いた暖色（茶色系） */
+    font-size: 1.25rem !important; /* 少し小さめに */
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 1; transform: scale(1.1); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+#bear_応援 img {
+    animation: bear-float 2s infinite ease-in-out;
+}
+
+@keyframes bear-float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+#anim_bear_container img {
+    animation: bear-rocking 2s infinite ease-in-out;
+}
+
+@keyframes bear-rocking {
+    0%, 100% { transform: rotate(-8deg) scale(1); }
+    50% { transform: rotate(8deg) scale(1.05); }
+}
+
+/* 録音中ドット点滅 */
+.recording-dot {
+    width: 12px;
+    height: 12px;
+    background-color: #ff5252;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.8); }
+}

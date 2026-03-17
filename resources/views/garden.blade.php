@@ -23,13 +23,11 @@
 
     <main class="garden-map">
         <div class="map-content">
-            <div class="room left">
-                <a href="{{ route('interview.create') }}" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
-                    <div class="room-icon-container">
-                        <img src="{{ asset('img/interview.png') }}" alt="インタビュー">
-                    </div>
-                    <span class="room-name">わくわくインタビューのへや</span>
-                </a>
+            <div class="room left" data-room="interview" data-url="{{ route('interview.create') }}">
+                <div class="room-icon-container">
+                    <img src="{{ asset('img/interview.png') }}" alt="インタビュー">
+                </div>
+                <span class="room-name">わくわくインタビューのへや</span>
             </div>
 
             <div class="room right" data-room="kirari">
@@ -53,7 +51,7 @@
                 <span class="room-name">くいずのへや</span>
             </div>
 
-            <div class="room left" data-room="daijyobu">
+            <div class="room left" data-room="daijyobu" data-url="{{ route('daijoubu.create') }}">
                 <div class="room-icon-container">
                     <img src="{{ asset('img/mistake.png') }}" alt="だいじょうぶ">
                 </div>

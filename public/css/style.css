@@ -351,6 +351,12 @@ body:has(#scene-welcome) .garden-footer {
     overflow-y: auto;
     background: var(--bg-main);
     -webkit-overflow-scrolling: touch; /* スマホでスルスル動くように */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.garden-map::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
 }
 
 .map-content {

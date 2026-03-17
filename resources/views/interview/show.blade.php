@@ -1,6 +1,6 @@
 @extends('layouts.garden')
 
-@section('title', 'わくわくインタビューの部屋')
+@section('title', $room_type === 'daijoubu' ? 'だいじょうぶのへや' : 'わくわくインタビューの部屋')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/interview.css') }}">
@@ -11,7 +11,21 @@
     <main class="garden-map" style="padding: 20px 0;">
         <div id="wrapper" class="card" style="margin: 0 auto 40px auto; max-width: 90%; padding: 20px;">
             <section id="section_interview">
-                <h2>🎤 インタビューを始めよう！</h2>
+                @if($room_type === 'daijoubu')
+                    <div id="daijoubu_guide" style="background: #e3f2fd; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 2px solid #90caf9; font-size: 0.9rem; color: #1565c0;">
+                        <strong>🧸 親御さんへ（励ましナビ）：</strong><br>
+                        失敗をお話ししてくれたら、「話してくれてありがとう」と伝えてください。
+                        最後は「〇〇だからだいじょうぶ！」で締めくくってくださいね。
+                        クマさんも一緒に応援しているよ！
+                    </div>
+                    <div id="bear_応援" style="text-align: center; margin-bottom: 15px; display: none;">
+                         <img src="{{ asset('img/mistake.png') }}" style="width: 80px; animation: bounce 1s infinite;" alt="応援クマさん">
+                         <p style="font-weight: bold; color: #1976d2;">だいじょうぶ！きいてるよ！</p>
+                    </div>
+                    <h2 style="color: #1976d2;">🧸 だいじょうぶだよ！とお話ししよう</h2>
+                @else
+                    <h2>🎤 インタビューを始めよう！</h2>
+                @endif
                     
                 <div id="interview_script">
                     <p><strong>{{ $interviewer->name }}さんへ：</strong>「それではインタビューを始めます」と言ってから開始してくださいね！</p>
@@ -28,12 +42,21 @@
                 <div id="status_indicator" style="margin-bottom: 20px; font-weight: bold; color: var(--accent-color);">👉 録音ボタンを押してね</div>
                 
                 <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
-                    <button id="btn_record_start" class="btn-puni-small" style="background: #ef9a9a;">🔴 録音スタート</button>
+                    <button id="btn_record_start" class="btn-puni-small" style="background: #ef9a9a;">
+                        <span id="recording_indicator" class="recording-dot" style="display: none;"></span>🔴 録音スタート
+                    </button>
                     <button id="btn_record_stop" class="btn-puni-small" style="background: #b0bec5;" disabled>⬛ ストップ</button>
                 </div>
                 <hr style="border: none; border-top: 1px dashed #f0e6d6; margin: 20px 0;">
                 <div style="text-align: center;">
-                    <button id="btn_send_voice" class="btn-puni" style="width: 100%;" disabled>✨ 表彰タイムへ（送信） ✨</button>
+                    <button id="btn_send_voice" class="btn-puni" style="width: 100%; {{ $room_type === 'daijoubu' ? 'background: linear-gradient(135deg, #81d4fa 0%, #29b6f6 100%); box-shadow: 0 6px 0 #0288d1;' : '' }}" disabled>
+                        @if($room_type === 'daijoubu')
+                            ✨ だいじょうぶマジック！ ✨
+                        @else
+                            ✨ 表彰タイムへ（送信） ✨
+                        @endif
+                    </button>
+                    <input type="hidden" id="room_type" value="{{ $room_type }}">
                 </div>
             </section>
 
@@ -46,6 +69,16 @@
             <!-- 結果画面（AJAX通信後に表示） -->
             <section id="section_result" style="display:none; max-width: 100%; margin: 0 auto;">
                 
+                @if($room_type === 'daijoubu')
+                    <!-- だいじょうぶアニメーション用エリア -->
+                    <div id="daijoubu_animation_area" style="display: none; height: 350px; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative;">
+                        <div id="anim_bear_container" style="margin-bottom: 20px;">
+                            <img src="{{ asset('img/mistake.png') }}" style="width: 120px;" alt="おしゃべりクマさん">
+                        </div>
+                        <div id="lyric_display" class="lyric-text" style="font-size: 1.4rem; font-weight: bold; color: #1565c0; min-height: 3.2em; line-height: 1.6; padding: 0 10px;"></div>
+                    </div>
+                @endif
+
                 <!-- 新しい表彰状デザイン -->
                 <div class="award-style-card" style="background: white; border: 4px solid #f8c98d; border-radius: 12px; padding: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: relative; margin-bottom: 20px;">
                     <!-- 小さい内側の線 -->
@@ -64,7 +97,7 @@
                         <!-- 署名と日付 -->
                         <div style="color: #8c6046; font-size: 0.85rem; text-align: right; margin-top: 20px;">
                             <p id="award_date" style="margin-bottom: 3px; font-family: sans-serif;"></p>
-                            <p>こどもの気持ち応援委員会 会長より</p>
+                            <p>{{ $room_type === 'daijoubu' ? 'だいじょうぶの部屋のくまさんより' : 'こどもの気持ち応援委員会 会長より' }}</p>
                         </div>
                     </div>
                 </div>

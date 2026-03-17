@@ -30,7 +30,14 @@ $(function(){
             $(this).prop("disabled", true); 
             $("#btn_record_stop").prop("disabled", false);
             $("#btn_send_voice").prop("disabled", true);
-            $("#status_indicator").text('🔴 録音中... 親子で楽しくお話ししてね！').css('color', 'red');
+            $("#recording_indicator").show(); // ドット表示
+            
+            if ($("#room_type").val() === 'daijoubu') {
+                $("#status_indicator").text('🧸 クマさんが応援しているよ！').css('color', '#1976d2');
+                $("#bear_応援").fadeIn();
+            } else {
+                $("#status_indicator").text('🔴 録音中... 親子で楽しくお話ししてね！').css('color', 'red');
+            }
         } catch(err) {
             alert('マイクのアクセスが許可されていません。');
             console.error(err);
@@ -46,10 +53,17 @@ $(function(){
             audioBlob = new Blob(audioChunks, {type: "audio/webm"});
             console.log("録音データが確定しました。送信可能です。");
 
-            $("#btn_record_start").prop("disabled", false).text("🔴 録音しなおす");
+            $("#btn_record_start").prop("disabled", false).html('<span id="recording_indicator" class="recording-dot" style="display: none;"></span>🔴 録音しなおす');
             $("#btn_record_stop").prop("disabled", true);
             $("#btn_send_voice").prop("disabled", false); 
-            $("#status_indicator").text('✅ 録音完了！表彰ボタンを押してね').css('color', 'green');
+            $("#recording_indicator").hide(); // ドット隠す
+            
+            if ($("#room_type").val() === 'daijoubu') {
+                $("#status_indicator").text('✅ 録音完了！だいじょうぶボタンを押してね').css('color', '#1976d2');
+                $("#bear_応援").fadeOut();
+            } else {
+                $("#status_indicator").text('✅ 録音完了！表彰ボタンを押してね').css('color', 'green');
+            }
         };
     });
 
@@ -68,6 +82,7 @@ $(function(){
         formData.append("script_hint", $("#script_hint_value").val());
         formData.append("interviewer_id", $("#interviewer_id").val()); 
         formData.append("interviewee_id", $("#interviewee_id").val());
+        formData.append("room_type", $("#room_type").val() || 'interview');
 
         const routeStore = $("#route_store").val();
 
@@ -84,7 +99,13 @@ $(function(){
                 // 結果のセット
                 $("#kotonoha_id").val(response.id);
                 $("#result_award_name").text(response.award_name);
-                $("#result_award_comment").text(response.award_comment);
+                // だいじょうぶルームの場合は、全パートを統合して表示
+                if ($("#room_type").val() === 'daijoubu' && typeof response.award_comment === 'object') {
+                    const c = response.award_comment;
+                    $("#result_award_comment").html(`<div style="line-height: 1.8;">${c.part1}<br>${c.part2}<br>${c.part3}</div>`);
+                } else {
+                    $("#result_award_comment").text(response.award_comment);
+                }
                 
                 let dateStr = new Date().toLocaleDateString('ja-JP', {year: 'numeric', month: 'long', day: 'numeric'});
                 $("#award_date").text(dateStr);
@@ -102,20 +123,30 @@ $(function(){
                 if(response.transcription && Array.isArray(response.transcription)) {
                     let interviewerName = $("#interviewer_name").val() || "親";
                     response.transcription.forEach(t => {
-                        let isInterviewer = (t.speaker === interviewerName || t.speaker.includes('親') || t.speaker.includes('インタビュアー'));
-                        let bgColor = isInterviewer ? '#e3f2fd' : '#fff9c4'; // インタビュアー：水色 / 回答者：黄色
+                        // speaker または name、および text または content の両方に対応
+                        let sName = t.speaker || t.name || t.role || "？";
+                        let sText = t.text || t.content || "(文字起こしなし)";
+                        
+                        let isInterviewer = (sName === interviewerName || sName.includes('親') || sName.includes('インタビュアー'));
+                        let bgColor = isInterviewer ? '#e3f2fd' : '#fff9c4'; 
                         
                         transcriptHtml += `<div style="margin-bottom: 8px;">
                             <span style="background-color: ${bgColor}; padding: 3px 8px; border-radius: 4px; display: inline-block;">
-                                <strong>${t.speaker}</strong>: ${t.text}
+                                <strong>${sName}</strong>: ${sText}
                             </span>
                         </div>`;
                     });
                 }
                 $("#result_transcription").html(transcriptHtml);
+                console.log("Transcript built:", transcriptHtml);
 
                 $("#section_processing").hide();
                 $("#section_result").show();
+
+                // だいじょうぶルームの特別演出
+                if ($("#room_type").val() === 'daijoubu') {
+                    playDaijoubuAnimation(response.award_comment);
+                }
             },
             error: function(err) {
                 console.error("エラー", err);
@@ -176,3 +207,69 @@ $(function(){
         });
     });
 });
+
+/**
+ * だいじょうぶルームの歌詞アニメーション演出
+ */
+function playDaijoubuAnimation(commentStr) {
+    let comment;
+    try {
+        // 文字列として来ている場合はパース
+        comment = typeof commentStr === 'string' ? JSON.parse(commentStr) : commentStr;
+    } catch(e) {
+        console.error("JSON parse error for award_comment", e);
+        return;
+    }
+
+    if (!comment.part1) return;
+
+    const $area = $("#daijoubu_animation_area");
+    const $display = $("#lyric_display");
+    
+    $area.css('display', 'flex').show();
+    $(".award-style-card").hide(); // アニメーション中は賞状を隠す
+
+    // シーケンス（よりゆっくりと展開）
+    showNextPart(comment.part1, 0)
+        .then(() => showNextPart(comment.part2, 4000))
+        .then(() => showNextPart(comment.part3, 4000))
+        .then(() => {
+            setTimeout(() => {
+                $area.fadeOut(1000, () => {
+                    $(".award-style-card").fadeIn(1200);
+                    addSparkles();
+                });
+            }, 3000);
+        });
+
+    function showNextPart(text, delay) {
+        return new Promise(resolve => {
+            setTimeout(() => {
+                $display.fadeOut(300, function() {
+                    $(this).text(text).fadeIn(500);
+                });
+                resolve();
+            }, delay);
+        });
+    }
+}
+
+/**
+ * キラキラ演出（簡易版）
+ */
+function addSparkles() {
+    for (let i = 0; i < 20; i++) {
+        let $sparkle = $('<div class="sparkle">✨</div>').css({
+            position: 'absolute',
+            left: Math.random() * 100 + '%',
+            top: Math.random() * 100 + '%',
+            fontSize: (Math.random() * 20 + 20) + 'px',
+            opacity: 0,
+            zIndex: 9999
+        });
+        $("#section_result").append($sparkle);
+        $sparkle.animate({ opacity: 1, top: '-=50px' }, 1000, function() {
+            $(this).fadeOut(500, function() { $(this).remove(); });
+        });
+    }
+}

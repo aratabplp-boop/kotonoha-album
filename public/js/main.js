@@ -7,7 +7,15 @@ $(function () {
 
     // --- ③ お庭の「各おへや」をクリックした時の処理 ---
     $('.room').on('click', function () {
-        const roomName = $(this).data('room'); // interview, kirari など
+        const roomUrl = $(this).data('url');
+        const roomName = $(this).data('room');
+
+        if (roomUrl) {
+            window.location.href = roomUrl;
+            return;
+        }
+
+        if (!roomName) return; 
         console.log(roomName + " のお部屋に移動します");
         // 例: interview なら rooms/interview.php へ
         window.location.href = 'rooms/' + roomName + '.php';

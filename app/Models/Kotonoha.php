@@ -8,6 +8,7 @@ class Kotonoha extends Model
 {
     protected $fillable = [
         'user_id',
+        'room_type',
         'interviewer_id',
         'interviewee_id',
         'audio_path',

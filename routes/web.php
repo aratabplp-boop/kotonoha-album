@@ -26,6 +26,7 @@ Route::middleware('auth')->group(function () {
 
     // インタビュー関連のルーティング
     Route::get('/interview', [\App\Http\Controllers\InterviewController::class, 'create'])->name('interview.create');
+    Route::get('/daijoubu', [\App\Http\Controllers\InterviewController::class, 'create'])->name('daijoubu.create')->defaults('room_type', 'daijoubu');
     Route::post('/interview/room', [\App\Http\Controllers\InterviewController::class, 'show'])->name('interview.show');
     Route::post('/interview/store', [\App\Http\Controllers\InterviewController::class, 'store'])->name('interview.store');
     Route::post('/interview/update-status/{id}', [\App\Http\Controllers\InterviewController::class, 'updateStatus'])->name('interview.update_status');

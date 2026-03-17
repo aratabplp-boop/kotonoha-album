@@ -1,6 +1,6 @@
 @extends('layouts.garden')
 
-@section('title', 'わくわくインタビューの部屋 - 話者選択')
+@section('title', ($room_type === 'daijoubu' ? 'だいじょうぶのへや' : 'わくわくインタビューの部屋') . ' - 話者選択')
 
 @section('content')
 <div id="scene-interview" class="scene active">
@@ -11,8 +11,13 @@
             </div>
             <div class="char-bubble-main">
                 <p>
-                    だれとお話しする？<br>
-                    インタビューアーと回答者を選んでね！
+                    @if($room_type === 'daijoubu')
+                        🧸 失敗は、成長のチャンスだよ！<br>
+                        クマさんと一緒に、お子さまの話を優しく聞いてあげよう。
+                    @else
+                        だれとお話しする？<br>
+                        インタビューアーと回答者を選んでね！
+                    @endif
                 </p>
             </div>
         </div>
@@ -27,8 +32,15 @@
                         <!-- カードレイアウト化（Garden仕様） -->
                         <form action="{{ route('interview.show') }}" method="POST" class="card" style="margin: 0 auto 20px auto; padding: 20px; max-width: 90%;">
                             @csrf
+                            <input type="hidden" name="room_type" value="{{ $room_type }}">
                             
-                            <h3 style="text-align: center; margin-bottom: 20px; color: var(--accent-color);">✨ インタビューの設定 ✨</h3>
+                            <h3 style="text-align: center; margin-bottom: 20px; color: var(--accent-color);">
+                                @if($room_type === 'daijoubu')
+                                    🧸 だいじょうぶの設定 🧸
+                                @else
+                                    ✨ インタビューの設定 ✨
+                                @endif
+                            </h3>
 
                             <!-- インタビュアー -->
                             <div style="margin-bottom: 20px; text-align: left;">
@@ -56,34 +68,56 @@
                                 </select>
                             </div>
 
-                            <!-- 質問の選択 (select.phpからの移植) -->
-                            <div style="margin-bottom: 20px; text-align: left;">
-                                <label style="display: block; font-weight: 500; margin-bottom: 8px;">💬 ききたい内容をチェックしてね！</label>
-                                <div style="background: rgba(240, 230, 214, 0.3); padding: 10px; border-radius: 8px; font-size: 0.95rem;">
-                                    <label style="display: block; margin-bottom: 8px; cursor: pointer;">
-                                        <input type="checkbox" name="questions[]" value="きょう一番たのしかったことは？" style="transform: scale(1.2); margin-right: 5px;"> 今日の楽しかったこと
-                                    </label>
-                                    <label style="display: block; margin-bottom: 8px; cursor: pointer;">
-                                        <input type="checkbox" name="questions[]" value="きょう、がんばったことは何ですか？" style="transform: scale(1.2); margin-right: 5px;"> 今日がんばったこと
-                                    </label>
-                                    <label style="display: block; margin-bottom: 8px; cursor: pointer;">
-                                        <input type="checkbox" name="questions[]" value="いま一番好きな遊びは何ですか？" style="transform: scale(1.2); margin-right: 5px;"> 好きな遊び
-                                    </label>
-                                    <label style="display: block; cursor: pointer;">
-                                        <input type="checkbox" name="questions[]" value="あしたやりたいことは何ですか？" style="transform: scale(1.2); margin-right: 5px;"> 明日やりたいこと
-                                    </label>
+                            @if($room_type === 'daijoubu')
+                                <!-- 質問の選択 (固定) -->
+                                <div style="margin-bottom: 20px; text-align: left;">
+                                    <label style="display: block; font-weight: 500; margin-bottom: 8px;">💬 きくことはこれだよ！</label>
+                                    <div style="background: rgba(240, 230, 214, 0.3); padding: 10px; border-radius: 8px; font-size: 0.95rem;">
+                                        <label style="display: block; margin-bottom: 0px;">
+                                            <input type="hidden" name="questions[]" value="さいきん、ちょっと失敗しちゃったことはある？">
+                                            ✅ さいきんのしっぱいだん
+                                        </label>
+                                    </div>
+                                    <div style="margin-top: 15px; background: #e3f2fd; padding: 12px; border-radius: 8px; font-size: 0.85rem; color: #1976d2;">
+                                        <strong>🧸 クマさんからのアドバイス：</strong><br>
+                                        「そっかー」「それは大変だったね」って、まずはそのまま受け止めてあげてね。
+                                        最後は「〇〇だから、だいじょうぶ！」って締めくくってあげよう！
+                                    </div>
                                 </div>
-                            </div>
+                            @else
+                                <!-- 質問の選択 (select.phpからの移植) -->
+                                <div style="margin-bottom: 20px; text-align: left;">
+                                    <label style="display: block; font-weight: 500; margin-bottom: 8px;">💬 ききたい内容をチェックしてね！</label>
+                                    <div style="background: rgba(240, 230, 214, 0.3); padding: 10px; border-radius: 8px; font-size: 0.95rem;">
+                                        <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="questions[]" value="きょう一番たのしかったことは？" style="transform: scale(1.2); margin-right: 5px;"> 今日の楽しかったこと
+                                        </label>
+                                        <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="questions[]" value="きょう、がんばったことは何ですか？" style="transform: scale(1.2); margin-right: 5px;"> 今日がんばったこと
+                                        </label>
+                                        <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="questions[]" value="いま一番好きな遊びは何ですか？" style="transform: scale(1.2); margin-right: 5px;"> 好きな遊び
+                                        </label>
+                                        <label style="display: block; cursor: pointer;">
+                                            <input type="checkbox" name="questions[]" value="あしたやりたいことは何ですか？" style="transform: scale(1.2); margin-right: 5px;"> 明日やりたいこと
+                                        </label>
+                                    </div>
+                                </div>
 
-                            <!-- 質問のヒント -->
-                            <div style="margin-bottom: 25px; text-align: left;">
-                                <label for="free_input" style="display: block; font-weight: 500; margin-bottom: 8px;">📝 その他に聞きたいこと（アドリブ用）:</label>
-                                <textarea name="free_input" id="free_input" rows="3" style="width: 100%; padding: 10px; border: 2px solid #f0e6d6; border-radius: 8px; font-family: 'Kiwi Maru', serif;" placeholder="例：好きな食べ物は？ 最近楽しかったことは？"></textarea>
-                            </div>
+                                <!-- 質問のヒント -->
+                                <div style="margin-bottom: 25px; text-align: left;">
+                                    <label for="free_input" style="display: block; font-weight: 500; margin-bottom: 8px;">📝 その他に聞きたいこと（アドリブ用）:</label>
+                                    <textarea name="free_input" id="free_input" rows="3" style="width: 100%; padding: 10px; border: 2px solid #f0e6d6; border-radius: 8px; font-family: 'Kiwi Maru', serif;" placeholder="例：好きな食べ物は？ 最近楽しかったことは？"></textarea>
+                                </div>
+                            @endif
 
                             <div style="text-align: center;">
                                 <button type="submit" class="btn-puni" style="width: 100%;">
-                                    インタビュー室へすすむ 🚪✨
+                                    @if($room_type === 'daijoubu')
+                                        だいじょうぶのへやへすすむ 🧸✨
+                                    @else
+                                        インタビュー室へすすむ 🚪✨
+                                    @endif
                                 </button>
                             </div>
                         </form>
