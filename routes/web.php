@@ -31,6 +31,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/interview/room', [\App\Http\Controllers\InterviewController::class, 'show'])->name('interview.show');
     Route::post('/interview/store', [\App\Http\Controllers\InterviewController::class, 'store'])->name('interview.store');
     Route::post('/interview/update-status/{id}', [\App\Http\Controllers\InterviewController::class, 'updateStatus'])->name('interview.update_status');
+
+    // アルバム関連
+    Route::get('/album', [\App\Http\Controllers\AlbumController::class, 'index'])->name('album.index');
+    Route::post('/album/{kotonoha}/toggle-favorite', [\App\Http\Controllers\AlbumController::class, 'toggleFavorite'])->name('album.toggle-favorite');
 });
 
 require __DIR__ . '/auth.php';

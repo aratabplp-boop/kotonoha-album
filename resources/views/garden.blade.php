@@ -64,6 +64,7 @@
                 </div>
                 <span class="room-name">たいむれたーのへや</span>
             </div>
+
         </div>
     </main> 
 </div> 

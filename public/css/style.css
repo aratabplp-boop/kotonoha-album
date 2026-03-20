@@ -50,7 +50,7 @@ body, html {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    overflow: hidden; /* はみ出た分をスクロールで見せる */
+    overflow: auto; /* はみ出た分をスクロールで見せる */
 }
 
 /* =============================================
@@ -426,11 +426,28 @@ body:has(#scene-welcome) .garden-footer {
 /* メッセージが流れるエリア */
 .chat-scroll-area {
     flex: 1;
-    overflow-y: auto;
+    overflow: hidden;
     padding: 20px 15px;
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+/* スクロールバー自体は機能させるが、見た目を消すための共通設定 */
+html, body, .garden-viewport, .garden-container, .garden-content-area, .garden-map, .chat-scroll-area, .album-bg, .album-container {
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE / Edge */
+}
+html::-webkit-scrollbar, 
+body::-webkit-scrollbar,
+.garden-viewport::-webkit-scrollbar,
+.garden-container::-webkit-scrollbar,
+.garden-content-area::-webkit-scrollbar, 
+.garden-map::-webkit-scrollbar, 
+.chat-scroll-area::-webkit-scrollbar,
+.album-bg::-webkit-scrollbar,
+.album-container::-webkit-scrollbar {
+    display: none !important; /* Chrome / Safari */
 }
 
 /* 吹き出しの共通設定 */

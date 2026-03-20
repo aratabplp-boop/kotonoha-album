@@ -152,8 +152,8 @@ class InterviewController extends Controller
         {\"speaker\": \"{$interviewer->name}\", \"text\": \"...\"},
         {\"speaker\": \"{$childName}\", \"text\": \"...\"}
       ],
-      \"stamp_text\": \"（「～ありがとう！ {$interviewer->name} より」の形式）\",
-      \"message\": \"（詳細なメッセージ）\"
+      \"stamp_text\": \"おいしいカレーをありがとう！ {$interviewer->name} より\",
+      \"message\": \"感謝の気持が詰まった温かいメッセージ\"
     }";
             } else {
                 $promptText = "あなたは、親子の対話を世界一温かく見守る「こどもの気持ち応援委員会」の会長です。
@@ -244,7 +244,7 @@ class InterviewController extends Controller
             $award_comment_for_db = 'よくがんばりました！';
 
             if ($room_type === 'arigatou') {
-                $award_name_for_db = $aiData['stamp_keyword'] ?? 'ありがとう';
+                $award_name_for_db = $aiData['stamp_text'] ?? ($aiData['stamp_keyword'] ?? 'ありがとう');
                 $award_comment_for_db = $aiData['message'] ?? 'いつもありがとう';
             } else {
                 if (isset($aiData['award_comment'])) {

@@ -16,6 +16,7 @@ class Kotonoha extends Model
         'award_name',
         'award_comment',
         'is_active',
+        'is_favorite',
     ];
 
     protected $casts = [

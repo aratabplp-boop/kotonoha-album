@@ -16,8 +16,10 @@
             @include('includes.header')
         @endauth
 
-        @yield('content')
-        {{ $slot ?? '' }}
+        <div class="garden-content-area" style="flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+            @yield('content')
+            {{ $slot ?? '' }}
+        </div>
 
         @auth
             @include('includes.footer')
