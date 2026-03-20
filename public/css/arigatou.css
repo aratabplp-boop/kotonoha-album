@@ -1,0 +1,156 @@
+:root {
+    --arigatou-pink: #fce4ec;
+    --arigatou-pink-dark: #f06292;
+    --arigatou-beige: #fdf5e6;
+    --stamp-red: rgba(211, 47, 47, 0.85);
+}
+
+.arigatou-bg {
+    background-color: var(--arigatou-beige) !important;
+}
+
+/* セレクター画面のデザイン調整 */
+.arigatou-card {
+    background: white;
+    border: 3px solid var(--arigatou-pink);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(240, 98, 146, 0.1);
+}
+
+/* ガイダンスのデザイン */
+.arigatou-guidance {
+    background: var(--arigatou-pink);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 25px;
+    color: #880e4f;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    border-left: 5px solid var(--arigatou-pink-dark);
+}
+
+/* スタンプの容器 */
+.stamp-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: scale(4);
+    pointer-events: none;
+}
+
+.stamp-active {
+    animation: stamp-pon 0.4s ease-in forwards;
+}
+
+@keyframes stamp-pon {
+    0% {
+        opacity: 0;
+        transform: scale(4);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(-8deg);
+    }
+}
+
+/* かすれ感のある円形スタンプ */
+.stamp-circle {
+    width: 200px;
+    height: 200px;
+    border: 5px solid var(--stamp-red);
+    border-radius: 50%;
+    color: var(--stamp-red);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Kiwi Maru", serif;
+    font-weight: bold;
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    
+    /* かすれ感を出すための重なり */
+    box-shadow: inset 0 0 15px rgba(211, 47, 47, 0.1);
+}
+
+/* かすれテクスチャ（擬似要素で表現） */
+.stamp-circle::before {
+    content: "";
+    position: absolute;
+    top: -10%; left: -10%; right: -10%; bottom: -10%;
+    background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+    opacity: 0.4;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.stamp-keyword {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: 0.1em;
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+}
+
+.stamp-sender {
+    font-size: 1rem;
+    border-top: 2px solid var(--stamp-red);
+    padding-top: 5px;
+    margin-top: 5px;
+    width: 70%;
+    text-align: center;
+}
+
+.arigatou-message-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    border: 2px solid var(--arigatou-pink);
+    color: #5c4033;
+    line-height: 2;
+    font-size: 1.05rem;
+    text-align: left;
+    position: relative;
+}
+
+.arigatou-message-card::before {
+    content: "“";
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 4rem;
+    color: var(--arigatou-pink);
+    font-family: serif;
+    opacity: 0.5;
+}
+
+.arigatou-header {
+    color: var(--arigatou-pink-dark);
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.garden-illustration-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.garden-illustration {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}

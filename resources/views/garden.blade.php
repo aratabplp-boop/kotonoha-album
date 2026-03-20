@@ -37,7 +37,7 @@
                 <span class="room-name">きょうのキラリ☆のへや</span>
             </div>
 
-            <div class="room left" data-room="thanks">
+            <div class="room left" data-room="thanks" data-url="{{ route('arigatou.create') }}">
                 <div class="room-icon-container">
                     <img src="{{ asset('img/thankyou.png') }}" alt="ありがとう">
                 </div>

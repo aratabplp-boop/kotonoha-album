@@ -147,6 +147,11 @@ $(function(){
                 if ($("#room_type").val() === 'daijoubu') {
                     playDaijoubuAnimation(response.award_comment);
                 }
+                
+                // ありがとうのへやの特別演出
+                if ($("#room_type").val() === 'arigatou' && typeof window.playArigatouAnimation === 'function') {
+                    window.playArigatouAnimation(response.stamp_text);
+                }
             },
             error: function(err) {
                 console.error("エラー", err);
@@ -257,7 +262,10 @@ function playDaijoubuAnimation(commentStr) {
 /**
  * キラキラ演出（簡易版）
  */
-function addSparkles() {
+/**
+ * キラキラ演出（簡易版）
+ */
+window.addSparkles = function() {
     for (let i = 0; i < 20; i++) {
         let $sparkle = $('<div class="sparkle">✨</div>').css({
             position: 'absolute',

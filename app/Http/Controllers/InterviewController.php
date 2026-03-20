@@ -20,6 +20,9 @@ class InterviewController extends Controller
         $room_type = $request->route('room_type') ?? $request->query('room_type', 'interview');
         // ユーザー自身に紐づく話者（子供、親など）を取得
         $speakers = Auth::user()->speakers()->get();
+        if ($room_type === 'arigatou') {
+            return view('arigatou.create', compact('speakers', 'room_type'));
+        }
         return view('interview.create', compact('speakers', 'room_type'));
     }
 
@@ -49,6 +52,10 @@ class InterviewController extends Controller
         }
 
         $room_type = $validated['room_type'] ?? 'interview';
+
+        if ($room_type === 'arigatou') {
+            return view('arigatou.show', compact('interviewer', 'interviewee', 'questionsText', 'room_type'));
+        }
 
         return view('interview.show', compact('interviewer', 'interviewee', 'questionsText', 'room_type'));
     }
@@ -120,6 +127,33 @@ class InterviewController extends Controller
         \"part3\": \"（ここにpart3の内容）\"
       },
       \"stamp_emoji\": \"🧸\"
+    }";
+            } elseif ($room_type === 'arigatou') {
+                $promptText = "あなたは、家族の感謝を読み解き、消しゴムはんこ風のスタンプをデザインする職人です。
+    
+    【登場人物】
+    おくる人（感謝を伝える人）：{$interviewer->name}
+    もらう人（感謝を受け取る人）：{$childName} ※パパ・ママなどの役割も含まれます
+    
+    【状況】
+    家族が「ありがとう」の気持ちを伝え合いました。録音された音声の中から、[おくる人: {$interviewer->name}] が [もらう人: {$childName}] に伝えた感謝の内容を詳細に読み取ってください。
+    
+    【あなたの仕事】
+    1. 耳を澄ませて聞き分け: [{$interviewer->name}] と [{$childName}] を正確に判別して文字起こししてください。
+    2. スタンプのデザイン: 感謝の核心を突いた素敵な一文を作成し、最後におくる人の名前を添えたスタンプ用テキストを作成してください。
+       - 形式: 「（感謝の一文） {$interviewer->name} より」
+       - 例: 「おいしいカレーをありがとう！ {$interviewer->name} より」、「いっしょに遊んでくれてうれしいよ！ {$interviewer->name} より」
+    3. 心温まるメッセージ: もらう人({$childName})が、{$interviewer->name}からの感謝を受け取って、どれだけ大切に思われているかが伝わる温かい講評文を、**200文字程度**で作成してください。
+       ※役割（主客）を逆にしないよう厳重に注意してください（{$interviewer->name}が伝えた内容をあなたが解説・称賛する立場です）。
+    
+    【出力形式（JSON厳守）】
+    {
+      \"transcription\": [
+        {\"speaker\": \"{$interviewer->name}\", \"text\": \"...\"},
+        {\"speaker\": \"{$childName}\", \"text\": \"...\"}
+      ],
+      \"stamp_text\": \"（「～ありがとう！ {$interviewer->name} より」の形式）\",
+      \"message\": \"（詳細なメッセージ）\"
     }";
             } else {
                 $promptText = "あなたは、親子の対話を世界一温かく見守る「こどもの気持ち応援委員会」の会長です。
@@ -206,15 +240,23 @@ class InterviewController extends Controller
             $aiJsonStr = $resultData["candidates"][0]["content"]["parts"][0]["text"];
             $aiData = json_decode($aiJsonStr, true);
 
+            $award_name_for_db = '今日のホームラン賞';
             $award_comment_for_db = 'よくがんばりました！';
-            if (isset($aiData['award_comment'])) {
-                if (is_array($aiData['award_comment'])) {
-                    $award_comment_for_db = ($aiData['award_comment']['part1'] ?? '') . "\n" . 
-                                            ($aiData['award_comment']['part2'] ?? '') . "\n" . 
-                                            ($aiData['award_comment']['part3'] ?? '');
-                } else {
-                    $award_comment_for_db = $aiData['award_comment'];
+
+            if ($room_type === 'arigatou') {
+                $award_name_for_db = $aiData['stamp_keyword'] ?? 'ありがとう';
+                $award_comment_for_db = $aiData['message'] ?? 'いつもありがとう';
+            } else {
+                if (isset($aiData['award_comment'])) {
+                    if (is_array($aiData['award_comment'])) {
+                        $award_comment_for_db = ($aiData['award_comment']['part1'] ?? '') . "\n" . 
+                                                ($aiData['award_comment']['part2'] ?? '') . "\n" . 
+                                                ($aiData['award_comment']['part3'] ?? '');
+                    } else {
+                        $award_comment_for_db = $aiData['award_comment'];
+                    }
                 }
+                $award_name_for_db = $aiData['award_name'] ?? '今日のホームラン賞';
             }
 
             // 3. DBへ保存
@@ -225,7 +267,7 @@ class InterviewController extends Controller
                 'interviewee_id' => $interviewee->id,
                 'audio_path' => $path,
                 'transcription_json' => $aiData['transcription'] ?? [],
-                'award_name' => $aiData['award_name'] ?? '今日のホームラン賞',
+                'award_name' => $award_name_for_db,
                 'award_comment' => $award_comment_for_db,
                 'is_active' => false // 保存ボタンでtrueにする
             ]);
@@ -234,7 +276,9 @@ class InterviewController extends Controller
                 'success' => true,
                 'id' => $kotonoha->id,
                 'award_name' => $kotonoha->award_name,
-                'award_comment' => $room_type === 'daijoubu' ? $aiData['award_comment'] : $kotonoha->award_comment, // daijoubuの場合はJSでのアニメーション用にオブジェクトを渡す
+                'award_comment' => in_array($room_type, ['daijoubu', 'arigatou']) ? $aiData['award_comment'] ?? $aiData['message'] ?? $kotonoha->award_comment : $kotonoha->award_comment,
+                'stamp_text' => $room_type === 'arigatou' ? ($aiData['stamp_text'] ?? '') : '',
+                'sender_name' => $room_type === 'arigatou' ? $interviewer->name : '',
                 'transcription' => $kotonoha->transcription_json,
                 'audio_url' => asset('storage/' . $path)
             ]);
