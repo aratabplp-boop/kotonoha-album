@@ -57,7 +57,7 @@
                             <div class="log-date">{{ $item->created_at->format('Y.m.d H:i') }}</div>
                         </div>
                         <button class="fav-btn {{ $item->is_favorite ? 'active' : '' }}" 
-                                onclick="toggleFavorite(event, {{ $item->id }})">
+                                onclick="toggleFavorite(event, {{ $item->id }}, '{{ route('album.toggle-favorite', $item->id) }}')">
                             {{ $item->is_favorite ? '★' : '☆' }}
                         </button>
                     </div>
@@ -93,11 +93,11 @@
 <script>
     const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-    function toggleFavorite(event, id) {
+    function toggleFavorite(event, id, url) {
         event.stopPropagation();
         const btn = event.currentTarget;
         
-        fetch(`/album/${id}/toggle-favorite`, {
+        fetch(url, {
             method: 'POST',
             headers: {
                 'X-CSRF-TOKEN': csrfToken,
@@ -125,7 +125,7 @@
 
         visualArea.empty();
         transArea.empty();
-        audioPlayer.src = `/storage/${log.audio_path}`;
+        audioPlayer.src = `{{ asset('storage') }}/${log.audio_path}`;
         audioArea.show();
 
         // 録音がある場合は自動再生
@@ -154,7 +154,7 @@
         } else if (log.room_type === 'daijoubu') {
             visualArea.append(`
                 <div style="text-align: center; padding: 20px;">
-                    <img src="/img/simagoodjob.png" style="width: 100px; margin-bottom: 20px;">
+                    <img src="{{ asset('img/simagoodjob.png') }}" style="width: 100px; margin-bottom: 20px;">
                     <h2 style="color: #5c4033;">${log.award_name}</h2>
                     <p style="background: #fff9c4; padding: 15px; border-radius: 12px;">${log.award_comment}</p>
                 </div>

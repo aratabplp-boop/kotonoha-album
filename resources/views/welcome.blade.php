@@ -30,9 +30,9 @@
               <div class="welcome-bubble">
                 <p id="welcome-text">おかえりなさい、{{ Auth::user()->name }}さん！</p>
              </div>
-              <a href="{{ url('/garden') }}" id="btn-to-home" class="btn-puni-small" style="display: inline-block; text-decoration: none;">コトノハ・ガーデンへいく</a>
+              <a href="{{ route('garden') }}" id="btn-to-home" class="btn-puni-small" style="display: inline-block; text-decoration: none;">コトノハ・ガーデンへいく</a>
               <br>
-              <a href="{{ url('/album') }}" class="link-sub-album" style="display: inline-block; margin-top: 20px;">コトノハ・アルバムを聴く</a>
+              <a href="{{ route('album.index') }}" class="link-sub-album" style="display: inline-block; margin-top: 20px;">コトノハ・アルバムを聴く</a>
             </div>
          </div>
     @endauth

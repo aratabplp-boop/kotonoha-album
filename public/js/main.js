@@ -8,37 +8,19 @@ $(function () {
     // --- ③ お庭の「各おへや」をクリックした時の処理 ---
     $('.room').on('click', function () {
         const roomUrl = $(this).data('url');
-        const roomName = $(this).data('room');
-
         if (roomUrl) {
             window.location.href = roomUrl;
-            return;
         }
-
-        if (!roomName) return; 
-        console.log(roomName + " のお部屋に移動します");
-        // 例: interview なら rooms/interview.php へ
-        window.location.href = 'rooms/' + roomName + '.php';
     });
 
     // --- フッターナビゲーション ---
     $('.nav-btn').on('click', function (e) {
         const targetPage = $(this).attr('href');
         if (!targetPage || targetPage === '#' || targetPage === '') return;
-        e.preventDefault();
-
-        let finalDestination = targetPage;
-
-
-        // 目的地（album, unei等）はすべてお庭（ルート）
-        // だから、今「お部屋（rooms）」にいる時だけ、一歩外（../）に出る。
-        // お庭にいるなら、そのままそのファイルを開く。
-        if (isInsideRoom) {
-            finalDestination = '../' + targetPage;
-        }
-
-        console.log("移動先: " + finalDestination);
-        window.location.href = finalDestination;
+        
+        // すべて route() で絶対パス（またはベースURLからのパス）が渡されるため、
+        // そのまま遷移させる。
+        window.location.href = targetPage;
     });
 
     // --- ⑤ 現在地の光（active）の判定 ---

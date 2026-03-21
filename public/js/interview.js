@@ -138,7 +138,7 @@ $(function(){
                     });
                 }
                 $("#result_transcription").html(transcriptHtml);
-                console.log("Transcript built:", transcriptHtml);
+                // console.log("Transcript built:", transcriptHtml);
 
                 $("#section_processing").hide();
                 $("#section_result").show();
@@ -167,16 +167,21 @@ $(function(){
         const id = $("#kotonoha_id").val();
         if(!id) return;
 
+        const baseUrl = $("#route_update_status").val();
+        const updateUrl = baseUrl.replace('__ID__', id);
+
         $(this).prop("disabled", true).text("保存中...");
         $("#btn_delete_record").prop("disabled", true);
 
         $.ajax({
-            url: `/interview/update-status/${id}`,
+            url: updateUrl,
             type: "POST",
             data: { action: 'save' },
             success: function(res){
                 alert("新しいコトノハを記録しました！");
-                window.location.href = '/garden'; // ガーデンへ戻る
+                const gardenUrl = $("#url_garden").val() || '/garden';
+                // console.log("Redirecting to garden:", gardenUrl);
+                window.location.href = gardenUrl;
             },
             error: function(){
                 alert("エラーが発生しました");
@@ -191,18 +196,23 @@ $(function(){
         const id = $("#kotonoha_id").val();
         if(!id) return;
 
+        const baseUrl = $("#route_update_status").val();
+        const updateUrl = baseUrl.replace('__ID__', id);
+
         if(!confirm("せっかくの記録ですが、本当に削除しますか？")) return;
 
         $(this).prop("disabled", true).text("削除中...");
         $("#btn_save_record").prop("disabled", true);
 
         $.ajax({
-            url: `/interview/update-status/${id}`,
+            url: updateUrl,
             type: "POST",
             data: { action: 'delete' },
             success: function(res){
                 alert("記録を削除しました。");
-                window.location.href = '/garden'; // ガーデンへ戻る
+                const gardenUrl = $("#url_garden").val() || '/garden';
+                // console.log("Redirecting to garden after delete:", gardenUrl);
+                window.location.href = gardenUrl;
             },
             error: function(){
                 alert("エラーが発生しました");

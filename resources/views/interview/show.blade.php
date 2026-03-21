@@ -136,6 +136,8 @@
     <input type="hidden" id="interviewee_id" value="{{ $interviewee->id }}">
     <input type="hidden" id="script_hint_value" value="{{ implode(' ', $questionsText) }}">
     <input type="hidden" id="route_store" value="{{ route('interview.store') }}">
+    <input type="hidden" id="route_update_status" value="{{ route('interview.update_status', ['id' => '__ID__']) }}">
+    <input type="hidden" id="url_garden" value="{{ route('garden') }}">
     <input type="hidden" id="kotonoha_id" value="">
 
     <!-- jQuery -->

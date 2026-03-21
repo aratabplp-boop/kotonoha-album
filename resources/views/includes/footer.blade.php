@@ -1,10 +1,10 @@
 <footer class="garden-footer">
     <nav class="footer-nav">
-        <a href="{{ url('/garden') }}" class="nav-btn">
+        <a href="{{ route('garden') }}" class="nav-btn">
             <span class="nav-icon">🏠</span>
             <span class="nav-text">ホーム</span>
         </a>
-        <a href="{{ url('/album') }}" class="nav-btn">
+        <a href="{{ route('album.index') }}" class="nav-btn">
             <span class="nav-icon">📚</span>
             <span class="nav-text">アルバム</span>
         </a>
@@ -12,7 +12,7 @@
             <span class="nav-icon">💡</span>
             <span class="nav-text">かぞく</span>
         </a>
-        <a href="{{ url('/unei') }}" class="nav-btn">
+        <a href="{{ route('unei') }}" class="nav-btn">
             <span class="nav-icon">📢</span>
             <span class="nav-text">お知らせ</span>
         </a>

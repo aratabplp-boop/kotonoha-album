@@ -30,7 +30,7 @@
                 <span class="room-name">わくわくインタビューのへや</span>
             </div>
 
-            <div class="room right" data-room="kirari">
+            <div class="room right" data-room="kirari" data-url="{{ route('kirari.create') }}">
                 <div class="room-icon-container">
                     <img src="{{ asset('img/kirari.png') }}" alt="キラリ">
                 </div>
@@ -44,7 +44,7 @@
                 <span class="room-name">パパママありがとう💛のへや</span>
             </div>
 
-            <div class="room right" data-room="quiz">
+            <div class="room right" data-room="quiz" data-url="{{ route('quiz.create') }}">
                 <div class="room-icon-container">
                     <img src="{{ asset('img/read.png') }}" alt="クイズ">
                 </div>
@@ -58,7 +58,7 @@
                 <span class="room-name">だいじょうぶのへや</span>
             </div>
 
-            <div class="room right" data-room="timeletter">
+            <div class="room right" data-room="timeletter" data-url="{{ route('timeletter.create') }}">
                 <div class="room-icon-container">
                     <img src="{{ asset('img/timecupsel.png') }}" alt="たいむれたー">
                 </div>
