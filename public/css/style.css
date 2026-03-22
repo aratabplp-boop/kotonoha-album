@@ -45,12 +45,10 @@ body, html {
     margin: 2vh auto; /* 上下に少し余白を作って浮かせる */
     background-color: var(--bg-main);
     position: relative;
-    overflow: hidden;
+    overflow: hidden; /* 子要素のfooterが隠れないように、コンテナ自体は溢れさせない */
     box-shadow: 0 0 30px rgba(0,0,0,0.1);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    overflow: auto; /* はみ出た分をスクロールで見せる */
 }
 
 /* =============================================

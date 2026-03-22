@@ -62,8 +62,14 @@
 
             <!-- 処理中画面 -->
             <section id="section_processing" style="display:none;">
-                <div class="loader"></div> <h2>ただいま表彰案考察中...</h2>
-                <p>Geminiが今日のインタビューを振り返っています。<br>素敵な賞を考えているから、そのまま待っててね！</p>
+                <div class="loader"></div> 
+                @if($room_type === 'daijoubu')
+                    <h2>いま、クマさんがインタビューを聞いてるよ。</h2>
+                    <p>だいじょうぶの表彰状を作ってるから、そのまま待っててね。</p>
+                @else
+                    <h2>表彰状を作っているよ...</h2>
+                    <p>インタビューおつかれさまでした。<br>素敵な賞を考えているから、そのまま待っていてね！</p>
+                @endif
             </section>
 
             <!-- 結果画面（AJAX通信後に表示） -->
@@ -97,7 +103,7 @@
                         <!-- 署名と日付 -->
                         <div style="color: #8c6046; font-size: 0.85rem; text-align: right; margin-top: 20px;">
                             <p id="award_date" style="margin-bottom: 3px; font-family: sans-serif;"></p>
-                            <p>{{ $room_type === 'daijoubu' ? 'だいじょうぶの部屋のくまさんより' : 'こどもの気持ち応援委員会 会長より' }}</p>
+                            <p>{{ $room_type === 'daijoubu' ? 'だいじょうぶの部屋のくまさんより' : 'しまじろうより' }}</p>
                         </div>
                     </div>
                 </div>
@@ -118,10 +124,10 @@
                 <div style="display: flex; gap: 10px; justify-content: center; margin-top: 25px;">
                     <!-- gardenのボタンデザインにならって調整 -->
                     <button id="btn_save_record" class="btn-puni-small" style="background: linear-gradient(135deg, #a5d6a7 0%, #81c784 100%);">
-                        💾 保存する
+                        💾 ほぞんする
                     </button>
                     <button id="btn_delete_record" class="btn-puni-small" style="background: linear-gradient(135deg, #ef9a9a 0%, #e57373 100%);">
-                        🗑️ 削除する
+                        🗑️ けす
                     </button>
                 </div>
             </section>

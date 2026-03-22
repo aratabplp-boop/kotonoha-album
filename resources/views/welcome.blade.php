@@ -15,7 +15,7 @@
                 
                 <div id="auth-links" style="display: none; margin-top: 20px;">
                     <a href="{{ route('login') }}" class="btn-puni-small" style="display: block; margin-bottom: 15px; text-decoration: none;">ログイン</a>
-                    <a href="{{ route('register') }}" class="btn-puni-small" style="background: #2563eb; display: block; text-decoration: none;">はじめてのとうろく</a>
+                    <a href="{{ route('register') }}" class="btn-puni-small" style="background: #ff9900; display: block; text-decoration: none;">はじめてのとうろく</a>
                 </div>
             </div>
         </div>

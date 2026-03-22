@@ -99,7 +99,7 @@
                                             <input type="checkbox" name="questions[]" value="いま一番好きな遊びは何ですか？" style="transform: scale(1.2); margin-right: 5px;"> 好きな遊び
                                         </label>
                                         <label style="display: block; cursor: pointer;">
-                                            <input type="checkbox" name="questions[]" value="あしたやりたいことは何ですか？" style="transform: scale(1.2); margin-right: 5px;"> 明日やりたいこと
+                                            <input type="checkbox" name="questions[]" value="あしたやりたいことは何ですか？" style="transform: scale(1.2); margin-right: 5px;"> あしたのもくひょう
                                         </label>
                                     </div>
                                 </div>
@@ -121,10 +121,6 @@
                                 </button>
                             </div>
                         </form>
-                    @endif
-                </div>
-            </div>
-        </div>
-    </main>
+    @endif
 </div>
 @endsection

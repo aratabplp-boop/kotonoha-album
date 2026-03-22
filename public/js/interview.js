@@ -61,8 +61,10 @@ $(function(){
             if ($("#room_type").val() === 'daijoubu') {
                 $("#status_indicator").text('✅ 録音完了！だいじょうぶボタンを押してね').css('color', '#1976d2');
                 $("#bear_応援").fadeOut();
+            } else if ($("#room_type").val() === 'arigatou') {
+                $("#status_indicator").text('✅ 録音完了！「つたえる」ボタンを押してね').css('color', '#e91e63');
             } else {
-                $("#status_indicator").text('✅ 録音完了！表彰ボタンを押してね').css('color', 'green');
+                $("#status_indicator").text('✅ 録音完了！「表彰タイムへ」ボタンを押してね').css('color', 'green');
             }
         };
     });

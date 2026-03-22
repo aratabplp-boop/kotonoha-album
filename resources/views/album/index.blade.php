@@ -47,14 +47,17 @@
                         <img src="{{ $roomIcon }}" alt="icon" class="speaker-icon">
                         <div class="log-content">
                             <span class="room-tag tag-{{ $item->room_type }}">
-                                {{ $item->room_type === 'interview' ? 'インタビュー' : ($item->room_type === 'daijoubu' ? 'だいじょうぶ' : 'ありがとう') }}
+                                {{ $item->room_type === 'interview' ? 'わくわくインタビュー' : ($item->room_type === 'daijoubu' ? 'だいじょうぶ' : 'ありがとう') }}
                             </span>
                             <div class="log-summary" 
                                  onclick="showDetail(event, {{ $item->id }})"
                                  data-json='@json($item)'>
                                 {{ $item->award_name }}
                             </div>
-                            <div class="log-date">{{ $item->created_at->format('Y.m.d H:i') }}</div>
+                            <div class="log-date">
+                                <!-- App TZ: {{ config('app.timezone') }} -->
+                                {{ $item->created_at->timezone('Asia/Tokyo')->format('Y.m.d H:i') }}
+                            </div>
                         </div>
                         <button class="fav-btn {{ $item->is_favorite ? 'active' : '' }}" 
                                 onclick="toggleFavorite(event, {{ $item->id }}, '{{ route('album.toggle-favorite', $item->id) }}')">
@@ -141,12 +144,16 @@
         // 部屋タイプに応じたビジュアル再現
         if (log.room_type === 'interview') {
             visualArea.append(`
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <img src="{{ asset('img/Simasmile.jpg') }}" style="width: 80px;" alt="しまじろう">
+                </div>
                 <div class="award-container" style="transform: scale(0.8); margin-top: -30px;">
                     <div class="award-frame">
                         <div class="award-content">
                             <h2 class="award-title">${log.award_name}</h2>
                             <p class="award-target">${log.interviewee?.name || 'あなた'} どの</p>
                             <p class="award-comment">${log.award_comment}</p>
+                            <p style="text-align: right; font-size: 0.8rem; margin-top: 10px; color: #8c6046;">しまじろうより</p>
                         </div>
                     </div>
                 </div>
@@ -154,7 +161,7 @@
         } else if (log.room_type === 'daijoubu') {
             visualArea.append(`
                 <div style="text-align: center; padding: 20px;">
-                    <img src="{{ asset('img/simagoodjob.png') }}" style="width: 100px; margin-bottom: 20px;">
+                    <img src="{{ asset('img/mistake.png') }}" style="width: 100px; margin-bottom: 20px;">
                     <h2 style="color: #5c4033;">${log.award_name}</h2>
                     <p style="background: #fff9c4; padding: 15px; border-radius: 12px;">${log.award_comment}</p>
                 </div>
