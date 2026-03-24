@@ -36,11 +36,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/album', [\App\Http\Controllers\AlbumController::class, 'index'])->name('album.index');
     Route::post('/album/{kotonoha}/toggle-favorite', [\App\Http\Controllers\AlbumController::class, 'index'])->name('album.toggle-favorite');
 
-    // 未実装ルームのプレースホルダー
-    Route::get('/kirari', function() { return redirect()->route('garden'); })->name('kirari.create');
-    Route::get('/quiz', function() { return redirect()->route('garden'); })->name('quiz.create');
-    Route::get('/timeletter', function() { return redirect()->route('garden'); })->name('timeletter.create');
-    Route::get('/unei', function() { return redirect()->route('garden'); })->name('unei');
+    // 各ルームのビュー表示
+    Route::get('/kirari', function() { return view('rooms.kirari'); })->name('kirari.create');
+    Route::get('/quiz', function() { return view('rooms.quiz'); })->name('quiz.create');
+    Route::get('/timeletter', function() { return view('rooms.timeletter'); })->name('timeletter.create');
+    Route::get('/unei', function() { return view('unei'); })->name('unei');
+    Route::get('/tips', function() { return view('tips'); })->name('tips');
 });
 
 require __DIR__ . '/auth.php';

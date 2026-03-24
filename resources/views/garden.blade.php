@@ -46,7 +46,7 @@
 
             <div class="room right" data-room="quiz" data-url="{{ route('quiz.create') }}">
                 <div class="room-icon-container">
-                    <img src="{{ asset('img/read.png') }}" alt="クイズ">
+                    <img src="{{ asset('img/quiz.png') }}" alt="クイズ">
                 </div>
                 <span class="room-name">くいずのへや</span>
             </div>
@@ -60,9 +60,9 @@
 
             <div class="room right" data-room="timeletter" data-url="{{ route('timeletter.create') }}">
                 <div class="room-icon-container">
-                    <img src="{{ asset('img/timecupsel.png') }}" alt="たいむれたー">
+                    <img src="{{ asset('img/timeletter.png') }}" alt="たいむれたー">
                 </div>
-                <span class="room-name">たいむれたーのへや</span>
+                <span class="room-name">タイムレターのへや</span>
             </div>
 
         </div>

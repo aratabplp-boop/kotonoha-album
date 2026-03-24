@@ -417,7 +417,7 @@ body:has(#scene-welcome) .garden-footer {
 #scene-interview {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 80px); /* フッターの分を引いた高さ */
+    /* height: calc(100vh - 80px); 削除：コンテナ内での柔軟な高さ管理とスクロールのため */
     background-color: #f0f8ff; /* 優しい水色 */
 }
 

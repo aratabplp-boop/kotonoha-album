@@ -159,7 +159,14 @@ $(function(){
                 console.error("エラー", err);
                 $("#section_processing").hide();
                 $("#section_interview").show();
-                alert("ごめんね、いまGeminiがおつかれみたい。もう一度「送信」を押してみて！");
+
+                // 部屋タイプに合わせてボタン名を決める
+                let roomType = $("#room_type").val();
+                let btnName = "「表彰タイムへ（送信）」"; 
+                if (roomType === 'daijoubu') btnName = "「だいじょうぶマジック！」";
+                else if (roomType === 'arigatou') btnName = "「ありがとうを つたえる」";
+
+                alert(`おはなしが うまく とどかなかったみたい 💦\nごめんね、もういちど 下の ${btnName} ボタンを おして、もう1回おくってみてね！`);
             }
         });
     });
