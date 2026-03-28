@@ -34,7 +34,7 @@ Route::middleware('auth')->group(function () {
 
     // アルバム関連
     Route::get('/album', [\App\Http\Controllers\AlbumController::class, 'index'])->name('album.index');
-    Route::post('/album/{kotonoha}/toggle-favorite', [\App\Http\Controllers\AlbumController::class, 'index'])->name('album.toggle-favorite');
+    Route::post('/album/{kotonoha}/toggle-favorite', [\App\Http\Controllers\AlbumController::class, 'toggleFavorite'])->name('album.toggle-favorite');
 
     // 各ルームのビュー表示
     Route::get('/kirari', function() { return view('rooms.kirari'); })->name('kirari.create');

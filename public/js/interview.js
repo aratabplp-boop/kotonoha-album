@@ -9,6 +9,7 @@ $(function(){
     let mediaRecorder; 
     let audioChunks = []; 
     let audioBlob = null; 
+    let recordedMimeType = "audio/webm"; // デフォルト
 
     console.log("interview.js が読み込まれました。");
 
@@ -19,7 +20,18 @@ $(function(){
 
         try {
             const stream = await navigator.mediaDevices.getUserMedia({audio:true});
-            mediaRecorder = new MediaRecorder(stream);
+            
+            // サポートされている形式を選択 (iPhone対応)
+            if (MediaRecorder.isTypeSupported('audio/webm')) {
+                recordedMimeType = 'audio/webm';
+            } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
+                recordedMimeType = 'audio/mp4';
+            } else if (MediaRecorder.isTypeSupported('video/mp4')) {
+                recordedMimeType = 'video/mp4';
+            }
+            console.log("使用するMIMEタイプ:", recordedMimeType);
+
+            mediaRecorder = new MediaRecorder(stream, { mimeType: recordedMimeType });
 
             mediaRecorder.ondataavailable = (e) => { 
                 audioChunks.push(e.data);
@@ -50,8 +62,8 @@ $(function(){
         mediaRecorder.stop();
 
         mediaRecorder.onstop = () => {
-            audioBlob = new Blob(audioChunks, {type: "audio/webm"});
-            console.log("録音データが確定しました。送信可能です。");
+            audioBlob = new Blob(audioChunks, {type: recordedMimeType});
+            console.log("録音データが確定しました(" + recordedMimeType + ")。送信可能です。");
 
             $("#btn_record_start").prop("disabled", false).html('<span id="recording_indicator" class="recording-dot" style="display: none;"></span>🔴 録音しなおす');
             $("#btn_record_stop").prop("disabled", true);

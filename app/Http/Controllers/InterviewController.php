@@ -70,7 +70,7 @@ class InterviewController extends Controller
 
         try {
             $request->validate([
-                'voice_data' => 'required|file|mimetypes:audio/webm,audio/ogg,video/webm',
+                'voice_data' => 'required|file|mimetypes:audio/webm,audio/ogg,video/webm,audio/mp4,video/mp4,application/octet-stream',
                 'interviewer_id' => 'required|exists:speakers,id',
                 'interviewee_id' => 'required|exists:speakers,id',
                 'script_hint' => 'nullable|string',
@@ -84,7 +84,8 @@ class InterviewController extends Controller
 
             // 1. 音声ファイルの保存
             $file = $request->file('voice_data');
-            $fileName = date('YmdHis') . '_' . uniqid() . '.webm';
+            $extension = $file->extension() ?: 'webm'; // 拡張子を自動判別（不可能な場合はwebm）
+            $fileName = date('YmdHis') . '_' . uniqid() . '.' . $extension;
             $path = $file->storeAs('audio', $fileName, 'public');
 
             // 2. Gemini APIへの送信準備

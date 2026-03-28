@@ -1,0 +1,156 @@
+:root {
+    --album-bg: #fdf6e3;
+    --album-card: #ffffff;
+    --album-accent: #6d4c41;
+}
+
+.album-bg {
+    background-color: var(--album-bg);
+    min-height: 100vh;
+    font-family: 'Kiwi Maru', serif;
+}
+
+.album-container {
+    padding: 20px;
+}
+
+/* フィルターバー */
+.filter-bar {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-family: inherit;
+    flex: 1;
+    min-width: 120px;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    background: var(--album-accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ログリスト */
+.album-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.album-item {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.album-item:active {
+    transform: scale(0.98);
+}
+
+.speaker-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #eee;
+    object-fit: cover;
+}
+
+.log-content {
+    flex: 1;
+    text-align: left;
+}
+
+.room-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.tag-interview { background-color: #4fc3f7; }
+.tag-daijoubu { background-color: #fff176; color: #5c4033; }
+.tag-arigatou { background-color: #f06292; }
+
+.log-summary {
+    display: block;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.log-date {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.fav-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #ddd;
+}
+
+.fav-btn.active {
+    color: #ffd700 !important;
+}
+
+/* モーダル */
+.album-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.album-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
